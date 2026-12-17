@@ -75,7 +75,7 @@ section.s{padding-block:100px 0;scroll-margin-top:60px}
     <span class="lbl">Veille technologique · décembre 2026</span>
     <h1>L'IA open source, de 2023 à aujourd'hui<span>.</span></h1>
     <div class="hero-row">
-      <p class="pitch">Ma veille suit les <strong>modèles d'IA open source</strong>, ceux qu'on peut télécharger et héberger soi-même, et les compare aux grands modèles fermés comme ChatGPT. En trois ans, ils sont passés d'une <strong>fuite sur Internet</strong> à des modèles <strong>presque au niveau des meilleurs</strong>. Voici les six étapes qui ont marqué cette évolution.</p>
+      <p class="pitch">Ma veille suit les <strong>modèles d'IA open source</strong>, ceux qu'on peut télécharger et héberger soi-même, et les compare aux grands modèles fermés comme ChatGPT. En trois ans, ils sont passés d'une <strong>fuite sur Internet</strong> à des modèles <strong>presque au niveau des meilleurs</strong>. Voici les six étapes qui ont marqué cette évolution, et le <strong>matériel</strong> qui l'a rendue possible.</p>
       <div class="card def">
         <span class="lbl">À savoir</span>
         <h3>Open source ou « poids ouverts » ?</h3>
@@ -286,6 +286,89 @@ section.s{padding-block:100px 0;scroll-margin-top:60px}
   </section>
 
 <style>
+.hw-top{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-block:1px solid var(--line);margin-bottom:22px}
+.hw-top div{padding:24px 18px 24px 0;display:grid;gap:4px;align-content:start}
+.hw-top div+div{border-left:1px solid var(--line);padding-left:22px}
+.hw-top b{font-family:var(--display);font-weight:600;font-size:clamp(1.8rem,3.6vw,2.6rem);letter-spacing:-.03em;color:var(--accent)}
+.hw-top span{color:var(--muted);font-size:14.5px}
+.gens{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.gen{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;display:grid;gap:8px;align-content:start}
+.gen.now{border-color:color-mix(in srgb,var(--accent) 50%,var(--line))}
+.gen .y{font-family:var(--mono);font-size:12px;color:var(--accent-ink)}
+.gen h3{font-family:var(--display);font-weight:600;font-size:1.25rem;letter-spacing:-.02em}
+.gen p{color:#D6D6D2;font-size:15px}
+.bars{display:grid;gap:12px;margin-top:6px}
+.bar{display:grid;grid-template-columns:190px minmax(0,1fr) 70px;gap:12px;align-items:center;font-size:14.5px}
+.bar i{display:block;height:22px;border-radius:5px;background:var(--gray)}
+.bar.o i{background:var(--accent)}
+.bar b{font-family:var(--mono);font-size:13px;font-weight:500}
+.hw-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:22px}
+.hw-grid .card h3{font-family:var(--display);font-weight:600;font-size:1.2rem;letter-spacing:-.02em}
+.hw-grid .card p{color:#D6D6D2;font-size:15px}
+.hw-grid .big{font-family:var(--display);font-weight:600;font-size:1.9rem;letter-spacing:-.03em;color:var(--accent)}
+@media(max-width:980px){.gens{grid-template-columns:repeat(2,minmax(0,1fr))}.hw-grid{grid-template-columns:1fr}}
+@media(max-width:600px){.gens,.hw-top{grid-template-columns:1fr}.hw-top div+div{border-left:0;padding-left:0;border-top:1px solid var(--line)}.bar{grid-template-columns:100px minmax(0,1fr) 60px}}
+</style>
+  <section class="s" id="materiel">
+    <div class="sh"><span class="lbl">Le matériel derrière l'IA</span><h2>La course à l'IA, c'est aussi <em>une course aux puces</em></h2><p>Les modèles progressent surtout parce qu'on les entraîne avec toujours plus de calcul. Pour suivre, les constructeurs sortent une nouvelle génération de puces presque chaque année.</p></div>
+
+    <div class="hw-top">
+      <div><b>×5 / an</b><span>Calcul utilisé pour entraîner les grands modèles de langage, chaque année depuis 2020</span></div>
+      <div><b>×3,5 / an</b><span>Hausse du coût d'un entraînement de pointe, alors que l'électricité nécessaire double chaque année</span></div>
+      <div><b>+49 % / an</b><span>Performance des puces IA pour le même prix, chaque année depuis 2023</span></div>
+    </div>
+    <p class="muted" style="font-size:14px;margin:-8px 0 40px">Chiffres d'<a href="https://epoch.ai/data/trends" target="_blank" rel="noopener">Epoch AI</a>, un organisme de recherche qui suit l'évolution de l'IA.</p>
+
+    <div class="gens">
+      <div class="gen"><span class="y">2020</span><h3>Nvidia A100</h3><p>La puce qui a servi à entraîner et faire tourner ChatGPT à sa sortie, fin 2022.</p></div>
+      <div class="gen"><span class="y">2022</span><h3>Nvidia H100</h3><p>Conçue pour les « Transformers », l'architecture des LLM. Selon Nvidia, jusqu'à 4 fois plus rapide que l'A100 pour entraîner un modèle comme GPT-3.</p></div>
+      <div class="gen"><span class="y">2024</span><h3>Nvidia Blackwell</h3><p>Remplace le H100 dans les data centers. C'est la puce des grands modèles de 2025.</p></div>
+      <div class="gen now"><span class="y">2026</span><h3>Nvidia Rubin</h3><p>336 milliards de transistors et 288 Go de mémoire HBM4. Selon Nvidia, 3,5 fois plus rapide que Blackwell pour entraîner, et 5 fois plus pour utiliser un modèle.</p></div>
+    </div>
+
+    <div class="card" style="margin-top:18px">
+      <span class="lbl">Blackwell contre Rubin · petaflops par puce (calcul en FP4, chiffres de Nvidia)</span>
+      <div class="bars">
+        <div class="bar"><span>Blackwell · entraînement</span><i style="width:20%"></i><b>10 PF</b></div>
+        <div class="bar o"><span>Rubin · entraînement</span><i style="width:70%"></i><b>35 PF</b></div>
+        <div class="bar"><span>Blackwell · utilisation</span><i style="width:20%"></i><b>10 PF</b></div>
+        <div class="bar o"><span>Rubin · utilisation</span><i style="width:100%"></i><b>50 PF</b></div>
+      </div>
+    </div>
+
+    <div class="hw-grid">
+      <div class="card"><span class="lbl">Les géants font leurs propres puces</span><span class="big">9 216 puces</span><h3>Google TPU Ironwood</h3><p>Présentée en avril 2025, la 7ᵉ génération de puce IA de Google se regroupe par 9 216 pour atteindre 42,5 exaflops. Elle est près de 30 fois plus efficace en énergie que la première TPU Cloud de 2018.</p></div>
+      <div class="card"><span class="lbl">Des data centers géants</span><span class="big">1,5 million</span><h3>D'équivalents H100</h3><p>C'est la puissance du plus grand data center IA connu fin 2026. Nvidia reste dominant, avec environ 90 % du marché des puces IA.</p></div>
+      <div class="card"><span class="lbl">L'IA arrive dans nos PC</span><span class="big">10 → 40 TOPS</span><h3>Les NPU</h3><p>Les premiers « PC IA » de 2023 avaient une puce IA (NPU) d'environ 10 000 milliards d'opérations par seconde. Depuis 2024, Microsoft en exige au moins 40 pour ses PC Copilot+.</p></div>
+    </div>
+
+    <article class="card art" style="margin-top:22px">
+      <div class="pic">
+        <svg viewBox="0 0 400 260" role="img" aria-label="Un modèle compressé qui passe d'un serveur de data center à un PC avec 24 Go de mémoire">
+          <rect class="b s" x="30" y="40" width="110" height="170" rx="8" stroke-width="2"/>
+          <g class="g"><rect x="46" y="58" width="78" height="20" rx="3"/><rect x="46" y="86" width="78" height="20" rx="3"/><rect x="46" y="114" width="78" height="20" rx="3"/><rect x="46" y="142" width="78" height="20" rx="3"/></g>
+          <g class="a"><circle cx="114" cy="68" r="4"/><circle cx="114" cy="96" r="4"/><circle cx="114" cy="124" r="4"/><circle cx="114" cy="152" r="4"/></g>
+          <text class="t" x="85" y="236" text-anchor="middle" font-size="12">data center</text>
+          <path class="sa" d="M152 125h80" stroke-width="2.5" stroke-dasharray="6 6"/><path class="sa" d="M224 117l10 8-10 8" fill="none" stroke-width="2.5"/>
+          <text class="f" x="192" y="110" text-anchor="middle" font-size="12" font-weight="700">compressé</text>
+          <rect class="b s" x="250" y="80" width="124" height="86" rx="6" stroke-width="2"/>
+          <path class="s" d="M238 184h148l-12-14H250z" fill="none" stroke-width="2"/>
+          <text class="f" x="312" y="128" text-anchor="middle" font-size="15" font-weight="800">24 Go</text>
+          <text class="t" x="312" y="236" text-anchor="middle" font-size="12">PC ou serveur classique</text>
+        </svg>
+      </div>
+      <div class="txt">
+        <div class="meta"><span class="num">Lien avec l'open source</span></div>
+        <h3>Des modèles assez légers pour tourner chez soi</h3>
+        <p>Le matériel ne fait pas tout : les modèles deviennent aussi plus économes. Le mélange d'experts n'active qu'une partie du modèle, et la compression (quantification) réduit la mémoire nécessaire. Avec les versions compressées d'Unsloth, Qwen4 35B se lance en local avec 24 Go de mémoire, et gpt-oss-20b se contente de 16 Go.</p>
+        <p>En 2023, un modèle de ce niveau demandait un serveur de data center. En 2026, une bonne carte graphique ou un serveur d'entreprise suffit.</p>
+        <div class="avis"><b>Mon avis</b>C'est cette partie qui me parle le plus en SISR. Les data centers géants font progresser les gros modèles, mais ce sont les puces plus abordables et la compression qui permettent à une PME d'héberger sa propre IA.</div>
+        <p class="src">Sources : <a href="https://epoch.ai/data/trends" target="_blank" rel="noopener">Epoch AI</a> · <a href="https://www.nvidia.com/fr-fr/data-center/h100/" target="_blank" rel="noopener">Nvidia (H100)</a> · <a href="https://www.techpowerup.com/350947/nvidia-details-the-rubin-architecture-die-annotation-vera-cpu-hbm4-and-disaggregated-inference" target="_blank" rel="noopener">TechPowerUp (Rubin)</a> · <a href="https://blog.google/innovation-and-ai/infrastructure-and-cloud/google-cloud/ironwood-tpu-age-of-inference/" target="_blank" rel="noopener">Google (Ironwood)</a> · <a href="https://pasqualepillitteri.it/fr/news/39003/qwen4-35b-a3b-en-local-24-go" target="_blank" rel="noopener">Qwen4 en local</a></p>
+      </div>
+    </article>
+  </section>
+
+<style>
 .cmp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
 .cmp .card h3{font-family:var(--display);font-weight:600;font-size:1.3rem;letter-spacing:-.02em}
 .cmp ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
@@ -325,7 +408,7 @@ section.s{padding-block:100px 0;scroll-margin-top:60px}
     <div class="card bilan">
       <span class="lbl">Bilan</span>
       <h3 style="font-family:var(--display);font-weight:600;font-size:clamp(1.4rem,2.6vw,2rem);letter-spacing:-.025em;line-height:1.12">L'open source est devenu une vraie option pour les entreprises</h3>
-      <p>En trois ans, les modèles open source sont passés d'une fuite sur Internet à des modèles presque au niveau de ChatGPT. Les acteurs ont beaucoup changé : Meta, qui avait tout lancé, est passé au fermé, OpenAI est revenu à l'ouvert, et les laboratoires chinois mènent la course. Pour une entreprise, c'est maintenant un bon moyen de garder ses données chez soi, à condition d'avoir le matériel et les compétences pour l'héberger et le sécuriser.</p>
+      <p>En trois ans, les modèles open source sont passés d'une fuite sur Internet à des modèles presque au niveau de ChatGPT. Les acteurs ont beaucoup changé : Meta, qui avait tout lancé, est passé au fermé, OpenAI est revenu à l'ouvert, et les laboratoires chinois mènent la course. Pour une entreprise, c'est maintenant un bon moyen de garder ses données chez soi, à condition d'avoir le matériel et les compétences pour l'héberger et le sécuriser. Et cette évolution suit celle des puces : chaque nouvelle génération de GPU permet d'entraîner des modèles plus gros, plus vite.</p>
     </div>
   </section>
 
@@ -357,6 +440,15 @@ footer a{color:var(--fg)}
       <li><a href="https://www.actuia.com/actualite/mistral-large-4-ce-que-vaut-le-meilleur-modele-ouvert-hors-chine/" target="_blank" rel="noopener">ActuIA</a><span>Classement de Mistral Large 4</span></li>
       <li><a href="https://next.ink/272175/qwen4-35b-a3b-35-milliards-de-parametres-et-une-architecture-hybride-a-poids-ouverts/" target="_blank" rel="noopener">Next</a><span>Qwen4-35B-A3B</span></li>
       <li><a href="https://next.ink/273890/openai-sort-gpt-6-3-astra-pour-essayer-de-relancer-sa-croissance/" target="_blank" rel="noopener">Next</a><span>GPT-6.3 Astra et part des modèles ouverts</span></li>
+      <li><a href="https://epoch.ai/data/trends" target="_blank" rel="noopener">Epoch AI</a><span>Croissance du calcul, des coûts et des performances des puces</span></li>
+      <li><a href="https://www.nvidia.com/fr-fr/data-center/h100/" target="_blank" rel="noopener">Nvidia</a><span>GPU H100</span></li>
+      <li><a href="https://nvidianews.nvidia.com/news/nvidia-hopper-gpus-expand-reach-as-demand-for-ai-grows" target="_blank" rel="noopener">Nvidia</a><span>A100 et l'entraînement de ChatGPT</span></li>
+      <li><a href="https://www.techpowerup.com/350947/nvidia-details-the-rubin-architecture-die-annotation-vera-cpu-hbm4-and-disaggregated-inference" target="_blank" rel="noopener">TechPowerUp</a><span>Architecture Rubin</span></li>
+      <li><a href="https://www.hpcwire.com/2026/01/05/nvidia-says-rubin-will-deliver-5x-ai-inference-boost-over-blackwell/" target="_blank" rel="noopener">HPCwire</a><span>Rubin face à Blackwell, part de marché de Nvidia</span></li>
+      <li><a href="https://blog.google/innovation-and-ai/infrastructure-and-cloud/google-cloud/ironwood-tpu-age-of-inference/" target="_blank" rel="noopener">Google</a><span>TPU Ironwood</span></li>
+      <li><a href="https://www.microsoft.com/fr-fr/windows/copilot-plus-pcs" target="_blank" rel="noopener">Microsoft</a><span>NPU 40 TOPS des PC Copilot+</span></li>
+      <li><a href="https://www.amd.com/content/dam/amd/en/documents/products/processors/business-systems/maximizing-ai-value-with-gartner-whitepaper-fr.pdf" target="_blank" rel="noopener">AMD (livre blanc)</a><span>Les premiers PC IA de 2023</span></li>
+      <li><a href="https://pasqualepillitteri.it/fr/news/39003/qwen4-35b-a3b-en-local-24-go" target="_blank" rel="noopener">Pasquale Pillitteri</a><span>Qwen4 en local avec 24 Go</span></li>
     </ul>
   </section>
 
