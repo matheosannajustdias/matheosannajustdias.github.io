@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Veille technologique de Mathéo Sannajust-Dias : l'évolution des modèles d'IA open source, de Llama à Qwen4 (2023-2026).">
+<title>Veille technologique · Mathéo Sannajust-Dias</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+:root{
+  --bg:#0A0A0A; --bg-2:#141414; --card:#121212; --line:#252525; --fg:#F4F4F2; --muted:#A3A3A0;
+  --accent:#FF6A1A; --accent-fg:#140800; --accent-soft:#2A1608; --accent-ink:#FF8B4D;
+  --deep:#181818; --deep-line:#2E2E2E; --gray:#3A3A3A;
+  color-scheme:dark;
+  --display:"Unbounded","Arial Black",system-ui,sans-serif;
+  --body:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+  --r:22px;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16.5px;line-height:1.65;padding-inline:20px;overflow-x:clip}
+p{margin:0}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+.w{max-width:1140px;margin:0 auto}
+.lbl{font-family:var(--mono);font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+.muted{color:var(--muted)}
+h1,h2,h3{margin:0;text-wrap:balance}
+svg{display:block;width:100%;height:auto}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* nav (même barre que le portfolio) */
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;margin-inline:-20px;padding:14px 20px;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav .w{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.nav .me{flex:none;font-family:var(--display);font-weight:600;font-size:15px;text-decoration:none;white-space:nowrap}
+.nav .me b{color:var(--accent)}
+.nav nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.nav nav a{flex:none;text-decoration:none;font-size:14px;font-weight:600;color:var(--muted);padding:7px 12px;border-radius:999px;white-space:nowrap;transition:background .2s,color .2s}
+.nav nav a:hover,.nav nav a.on{background:var(--accent-soft);color:var(--accent-ink)}
+
+/* hero */
+.hero{padding-block:80px 10px}
+.hero h1{font-family:var(--display);font-weight:700;font-size:clamp(2rem,6vw,4.4rem);line-height:1;letter-spacing:-.045em;margin-top:18px;max-width:16ch}
+.hero h1 span{color:var(--accent)}
+.hero-row{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:40px;margin-top:36px;align-items:start}
+.pitch{font-size:1.15rem;color:var(--muted);max-width:56ch}
+.pitch strong{color:var(--fg)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:28px;display:flex;flex-direction:column;gap:12px}
+.def h3{font-size:1.05rem;font-weight:800}
+.def p{color:var(--muted);font-size:15.5px}
+@media(max-width:820px){.hero-row{grid-template-columns:1fr}}
+
+/* sections */
+section.s{padding-block:100px 0;scroll-margin-top:60px}
+.sh{display:grid;gap:14px;margin-bottom:40px;max-width:720px}
+.sh h2{font-family:var(--display);font-weight:600;font-size:clamp(1.9rem,4.4vw,3.2rem);line-height:1.04;letter-spacing:-.035em}
+.sh h2 em{font-style:normal;color:var(--accent)}
+.sh p{color:var(--muted);font-size:1.05rem}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="w">
+    <a class="me" href="index.html">Mathéo<b>.</b></a>
+    <nav aria-label="Sections"><a href="index.html#projets">Projets</a><a href="index.html#procedures">Procédures</a><a href="index.html#stages">Stages</a><a href="index.html#competences">Compétences</a><a class="on" href="veille.html" aria-current="page">Veille</a><a href="index.html#formation">Formation</a><a href="index.html#contact">Contact</a></nav>
+  </div>
+</header>
+
+<div class="w">
+  <div class="hero">
+    <span class="lbl">Veille technologique · décembre 2026</span>
+    <h1>L'IA open source, de 2023 à aujourd'hui<span>.</span></h1>
+    <div class="hero-row">
+      <p class="pitch">Ma veille suit les <strong>modèles d'IA open source</strong>, ceux qu'on peut télécharger et héberger soi-même, et les compare aux grands modèles fermés comme ChatGPT. En trois ans, ils sont passés d'une <strong>fuite sur Internet</strong> à des modèles <strong>presque au niveau des meilleurs</strong>. Voici les six étapes qui ont marqué cette évolution.</p>
+      <div class="card def">
+        <span class="lbl">À savoir</span>
+        <h3>Open source ou « poids ouverts » ?</h3>
+        <p>La plupart de ces modèles publient leurs poids (le modèle entraîné), mais pas les données d'entraînement. Au sens strict, on parle donc de modèles à poids ouverts. Ici, je dis « open source » pour faire simple.</p>
+      </div>
+    </div>
+  </div>
+
+<style>
+.tl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border-block:1px solid var(--line)}
+.tl li{padding:24px 16px 24px 0;display:grid;gap:6px;align-content:start;position:relative}
+.tl li+li{border-left:1px solid var(--line);padding-left:18px}
+.tl .y{font-family:var(--display);font-weight:600;font-size:1.4rem;letter-spacing:-.02em}
+.tl li.k .y{color:var(--accent)}
+.tl a{text-decoration:none;font-weight:700;font-size:15px;line-height:1.35}
+.tl a:hover{color:var(--accent-ink)}
+.tl small{color:var(--muted);font-size:13.5px;line-height:1.45}
+@media(max-width:980px){.tl{grid-template-columns:repeat(3,minmax(0,1fr))}.tl li:nth-child(4){border-left:0;padding-left:0}.tl li:nth-child(n+4){border-top:1px solid var(--line)}}
+@media(max-width:560px){.tl{grid-template-columns:1fr}.tl li+li{border-left:0;padding-left:0;border-top:1px solid var(--line)}}
+</style>
+  <section class="s" id="frise" style="padding-top:70px">
+    <div class="sh"><span class="lbl">Frise chronologique</span><h2>Six étapes, <em>trois ans</em></h2></div>
+    <ol class="tl">
+      <li><span class="y">2023</span><a href="#llama">Llama 1 et 2</a><small>Meta lance le premier grand modèle téléchargeable</small></li>
+      <li><span class="y">2023</span><a href="#mistral">Mistral 7B, Mixtral</a><small>Une start-up française entre dans la course</small></li>
+      <li class="k"><span class="y">2025</span><a href="#deepseek">DeepSeek R1</a><small>Un modèle ouvert au niveau des meilleurs</small></li>
+      <li><span class="y">2025</span><a href="#gptoss">gpt-oss</a><small>OpenAI publie à nouveau des poids</small></li>
+      <li class="k"><span class="y">2026</span><a href="#meta">Fin de Llama</a><small>Meta passe à un modèle fermé</small></li>
+      <li><span class="y">2026</span><a href="#2026">Mistral Large 4, Qwen4</a><small>Géants ou légers, et la Chine en tête</small></li>
+    </ol>
+  </section>
+
+<style>
+.arts{display:grid;gap:22px}
+.art{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:36px;padding:34px}
+.art .pic{background:var(--bg-2);border:1px solid var(--line);border-radius:16px;overflow:hidden;align-self:start}
+.art .txt{display:flex;flex-direction:column;gap:14px}
+.art .meta{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.art .num{font-family:var(--mono);font-size:12px;color:var(--accent-ink);background:var(--accent-soft);border-radius:6px;padding:3px 9px}
+.art h3{font-family:var(--display);font-weight:600;font-size:clamp(1.3rem,2.4vw,1.75rem);line-height:1.15;letter-spacing:-.025em}
+.art .txt>p{color:#D6D6D2}
+.avis{background:var(--bg-2);border-radius:14px;padding:14px 16px;display:grid;gap:4px;font-size:15px;border-left:3px solid var(--accent)}
+.avis b{font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--accent-ink)}
+.src{font-size:14px;color:var(--muted);border-top:1px solid var(--line);padding-top:12px}
+.src a{color:var(--fg);text-decoration-color:var(--accent);text-underline-offset:3px}
+.src a:hover{color:var(--accent-ink)}
+.part{display:flex;align-items:center;gap:14px;margin:30px 0 4px}
+.part::after{content:"";flex:1;height:1px;background:var(--line)}
+.art svg .s{stroke:#F4F4F2}.art svg .f{fill:#F4F4F2}.art svg .b{fill:#1C1C1C}.art svg .g{fill:var(--gray)}.art svg .a{fill:var(--accent)}.art svg .sa{stroke:var(--accent)}.art svg .t{fill:var(--muted)}
+.art svg text{font-family:var(--body)}
+@media(max-width:860px){.art{grid-template-columns:1fr;padding:24px;gap:22px}}
+</style>
+  <section class="s" id="articles" style="padding-top:80px">
+    <div class="sh"><span class="lbl">Les articles</span><h2>Ce qui a <em>changé</em></h2><p>Pour chaque étape : ce qui s'est passé, les sources, et ce que j'en retiens.</p></div>
+
+    <div class="arts">
+      <span class="lbl part">Les débuts · 2023</span>
+
+      <article class="card art" id="llama">
+        <div class="pic">
+          <svg viewBox="0 0 400 260" role="img" aria-label="Un fichier de poids téléchargé d'un serveur vers un ordinateur">
+            <rect class="b s" x="30" y="60" width="100" height="120" rx="8" stroke-width="2"/>
+            <g class="g"><rect x="46" y="80" width="68" height="10" rx="3"/><rect x="46" y="100" width="68" height="10" rx="3"/><rect x="46" y="120" width="68" height="10" rx="3"/></g>
+            <circle class="a" cx="104" cy="158" r="5"/>
+            <path class="sa" d="M140 120h100" stroke-width="2.5" stroke-dasharray="6 6"/>
+            <path class="sa" d="M232 112l10 8-10 8" fill="none" stroke-width="2.5"/>
+            <rect class="a" x="160" y="100" width="56" height="40" rx="6"/>
+            <text x="188" y="125" text-anchor="middle" font-size="13" font-weight="800" fill="#140800">poids</text>
+            <rect class="b s" x="252" y="72" width="120" height="82" rx="6" stroke-width="2"/>
+            <path class="s" d="M238 172h148l-12-14H250z" fill="none" stroke-width="2"/>
+            <text class="f" x="312" y="119" text-anchor="middle" font-size="15" font-weight="700">Llama 2</text>
+            <text class="t" x="80" y="210" text-anchor="middle" font-size="12">serveur de Meta</text>
+            <text class="t" x="312" y="210" text-anchor="middle" font-size="12">ma machine</text>
+          </svg>
+        </div>
+        <div class="txt">
+          <div class="meta"><span class="num">01</span><span class="lbl">Février et juillet 2023</span></div>
+          <h3>Llama : le premier grand modèle qu'on peut télécharger</h3>
+          <p>En février 2023, Meta présente LLaMA, réservé au départ aux chercheurs. Il a suffi d'une semaine pour qu'il fuite et se retrouve en libre accès sur Internet. Un chercheur en cybersécurité s'inquiétait déjà d'une vague de spams et de phishing personnalisés.</p>
+          <p>En juillet, Meta sort Llama 2 officiellement, gratuit pour la recherche et pour un usage commercial, en partenariat avec Microsoft. Il devient la base de milliers de projets. Mais sa licence pose des conditions, et l'Open Source Initiative conteste le mot « open source ».</p>
+          <div class="avis"><b>Mon avis</b>C'est le vrai point de départ : pour la première fois, une entreprise pouvait faire tourner une IA chez elle sans abonnement. Le débat sur le mot « open source » commence aussi ici.</div>
+          <p class="src">Sources : <a href="https://siecledigital.fr/2023/03/10/llama-le-modele-de-langage-de-meta-a-fuite/" target="_blank" rel="noopener">Siècle Digital</a> · <a href="https://www.lemondeinformatique.fr/actualites/lire-pour-promouvoir-llama-2-meta-s-associe-avec-microsoft-91056.html" target="_blank" rel="noopener">Le Monde Informatique</a></p>
+        </div>
+      </article>
+
+      <article class="card art" id="mistral">
+        <div class="pic">
+          <svg viewBox="0 0 400 260" role="img" aria-label="Mélange d'experts : un aiguillage envoie chaque mot vers deux experts sur huit">
+            <rect class="b s" x="20" y="105" width="80" height="44" rx="6" stroke-width="2"/>
+            <text class="f" x="60" y="132" text-anchor="middle" font-size="13">un mot</text>
+            <path class="s" d="M100 127h26" stroke-width="2"/>
+            <rect class="b s" x="126" y="105" width="88" height="44" rx="6" stroke-width="2"/>
+            <text class="f" x="170" y="132" text-anchor="middle" font-size="13">aiguillage</text>
+            <path class="s" d="M214 127L254 60M214 127L254 200" stroke-width="1.5" fill="none" opacity=".5"/>
+            <path class="sa" d="M214 127L254 106M214 127L254 152" stroke-width="2.5" fill="none"/>
+            <g>
+              <rect class="g" x="254" y="48" width="56" height="24" rx="4"/><rect class="g" x="318" y="48" width="56" height="24" rx="4"/>
+              <rect class="a" x="254" y="94" width="56" height="24" rx="4"/><rect class="g" x="318" y="94" width="56" height="24" rx="4"/>
+              <rect class="a" x="254" y="140" width="56" height="24" rx="4"/><rect class="g" x="318" y="140" width="56" height="24" rx="4"/>
+              <rect class="g" x="254" y="186" width="56" height="24" rx="4"/><rect class="g" x="318" y="186" width="56" height="24" rx="4"/>
+            </g>
+            <text class="t" x="314" y="236" text-anchor="middle" font-size="12">orange : experts utilisés</text>
+          </svg>
+        </div>
+        <div class="txt">
+          <div class="meta"><span class="num">02</span><span class="lbl">Septembre et décembre 2023</span></div>
+          <h3>Mistral : une start-up française entre dans la course</h3>
+          <p>En septembre 2023, Mistral AI sort son premier modèle, Mistral 7B, sous licence Apache 2.0 : on peut l'utiliser, le modifier et même le vendre librement. L'entreprise n'existait alors que depuis quelques mois.</p>
+          <p>En décembre, elle sort Mixtral 8x7B, basé sur un « mélange d'experts » : le modèle est découpé en parties spécialisées, et seules quelques-unes travaillent pour chaque mot. Selon Mistral, il fait mieux que Llama 2 70B sur la plupart des tests, en étant six fois plus rapide.</p>
+          <div class="avis"><b>Mon avis</b>Le mélange d'experts, on le retrouve ensuite dans presque tous les modèles de 2025 et 2026. Et c'est une entreprise française qui l'a rendu populaire, ce qui compte pour la souveraineté.</div>
+          <p class="src">Sources : <a href="https://www.lemondeinformatique.fr/actualites/lire-mistral-ai-devoile-son-premier-llm-a-7-milliards-de-parametres-91705.html" target="_blank" rel="noopener">Le Monde Informatique</a> · <a href="https://www.clubic.com/telecharger-fiche448513-mistral-ai.html" target="_blank" rel="noopener">Clubic</a></p>
+        </div>
+      </article>
+
+      <span class="lbl part">L'accélération · 2025</span>
+
+      <article class="card art" id="deepseek">
+        <div class="pic">
+          <svg viewBox="0 0 400 260" role="img" aria-label="Courbe de l'action Nvidia qui chute de 17 % le 27 janvier 2025">
+            <path class="s" d="M30 210H370" stroke-width="1.5" opacity=".3"/>
+            <path class="s" d="M30 110 L80 100 L130 106 L180 88 L220 80" fill="none" stroke-width="2.5"/>
+            <path class="sa" d="M220 80 L245 170 L290 160 L330 152 L370 148" fill="none" stroke-width="3"/>
+            <circle class="a" cx="245" cy="170" r="6"/>
+            <path class="s" d="M220 62v14" stroke-width="1.5"/>
+            <text class="t" x="220" y="54" text-anchor="middle" font-size="12">sortie de R1</text>
+            <text class="f" x="258" y="196" font-size="16" font-weight="800">−17 %</text>
+            <text class="t" x="30" y="240" font-size="12">Action Nvidia, fin janvier 2025 (simplifié)</text>
+          </svg>
+        </div>
+        <div class="txt">
+          <div class="meta"><span class="num">03</span><span class="lbl">20 janvier 2025</span></div>
+          <h3>DeepSeek R1 : le choc de janvier 2025</h3>
+          <p>La start-up chinoise DeepSeek publie R1, un modèle open source capable de raisonner, avec 671 milliards de paramètres. Elle annonce de meilleurs résultats qu'o1, le modèle de raisonnement d'OpenAI, sur des tests clés, pour un coût bien plus bas.</p>
+          <p>Le 27 janvier, l'action Nvidia perd 17 %, soit environ 540 milliards de dollars : la plus grosse perte en une journée pour une entreprise. L'application DeepSeek devient aussi la plus téléchargée sur l'App Store aux États-Unis.</p>
+          <div class="avis"><b>Mon avis</b>C'est le moment où l'open source a prouvé qu'il pouvait rattraper les modèles fermés. Et tout le monde a compris que la Chine était devenue un acteur majeur de l'IA ouverte.</div>
+          <p class="src">Sources : <a href="https://www.lemondeinformatique.fr/actualites/lire-face-a-o1-d-openai-le-chinois-deepseek-degaine-le-llm-r1-95870.html" target="_blank" rel="noopener">Le Monde Informatique</a> · <a href="https://next.ink/167409/deepseek-pourquoi-une-telle-deflagration-sur-le-marche-de-lia/" target="_blank" rel="noopener">Next</a> · <a href="https://paperjam.lu/article/pourquoi-nvidia-sest-effondre-de-540-milliards-de-dollars-en-un-jour" target="_blank" rel="noopener">Paperjam</a></p>
+        </div>
+      </article>
+
+      <article class="card art" id="gptoss">
+        <div class="pic">
+          <svg viewBox="0 0 400 260" role="img" aria-label="Mémoire nécessaire : 80 Go pour gpt-oss-120b, 16 Go pour gpt-oss-20b">
+            <text class="f" x="30" y="86" font-size="14" font-weight="700">gpt-oss-120b</text>
+            <rect class="g" x="30" y="96" width="300" height="26" rx="4"/><text class="f" x="340" y="115" font-size="14" font-weight="800">80 Go</text>
+            <text class="f" x="30" y="160" font-size="14" font-weight="700">gpt-oss-20b</text>
+            <rect class="a" x="30" y="170" width="60" height="26" rx="4"/><text class="f" x="100" y="189" font-size="14" font-weight="800">16 Go</text>
+            <text class="t" x="30" y="236" font-size="12">Mémoire nécessaire (chiffres d'OpenAI)</text>
+          </svg>
+        </div>
+        <div class="txt">
+          <div class="meta"><span class="num">04</span><span class="lbl">5 août 2025</span></div>
+          <h3>gpt-oss : OpenAI revient aux poids ouverts</h3>
+          <p>OpenAI publie gpt-oss-120b et gpt-oss-20b, sous licence Apache 2.0. Ce sont ses premiers modèles de langage à poids ouverts depuis GPT-2, en 2019.</p>
+          <p>Le plus gros se rapproche d'o4-mini en raisonnement et tient sur un seul GPU de 80 Go. Le petit est proche d'o3-mini et tourne avec seulement 16 Go de mémoire. OpenAI parle bien de « poids ouverts », car les données d'entraînement ne sont pas publiées.</p>
+          <div class="avis"><b>Mon avis</b>Même OpenAI, qui avait tout fermé, est revenu à l'ouvert, sûrement sous la pression de DeepSeek et de Qwen. L'open source était devenu impossible à ignorer.</div>
+          <p class="src">Source : <a href="https://openai.com/fr-FR/index/introducing-gpt-oss/" target="_blank" rel="noopener">annonce officielle d'OpenAI</a></p>
+        </div>
+      </article>
+
+      <span class="lbl part">Aujourd'hui · 2026</span>
+
+      <article class="card art" id="meta">
+        <div class="pic">
+          <svg viewBox="0 0 400 260" role="img" aria-label="Une porte ouverte marquée Llama, puis une porte fermée par un cadenas marquée Muse Spark">
+            <rect class="b s" x="50" y="60" width="96" height="150" rx="4" stroke-width="2"/>
+            <path class="g" d="M50 60l56 16v150l-56-16z"/>
+            <text class="f" x="98" y="44" text-anchor="middle" font-size="13" font-weight="700">Llama · ouvert</text>
+            <path class="sa" d="M170 135h56" stroke-width="2.5"/><path class="sa" d="M218 127l10 8-10 8" fill="none" stroke-width="2.5"/>
+            <rect class="b s" x="252" y="60" width="96" height="150" rx="4" stroke-width="2"/>
+            <rect class="a" x="282" y="124" width="36" height="30" rx="5"/>
+            <path class="sa" d="M289 124v-10a11 11 0 0 1 22 0v10" fill="none" stroke-width="5"/>
+            <text class="f" x="300" y="44" text-anchor="middle" font-size="13" font-weight="700">Muse Spark · fermé</text>
+          </svg>
+        </div>
+        <div class="txt">
+          <div class="meta"><span class="num">05</span><span class="lbl">8 avril 2026</span></div>
+          <h3>Meta abandonne Llama pour un modèle fermé</h3>
+          <p>Meta lance Muse Spark, son premier modèle entièrement fermé : ses poids ne sont pas téléchargeables. Après l'échec de Llama 4, sorti en 2025 et resté derrière les meilleurs modèles (même derrière DeepSeek et Qwen), Meta change complètement de stratégie.</p>
+          <p>Meta dit espérer publier en open source de futures versions, mais sans date. Pour les développeurs qui avaient tout construit sur Llama, il n'y a pas de moyen simple de passer à Muse Spark.</p>
+          <div class="avis"><b>Mon avis</b>C'est une limite de l'open source : entraîner un modèle coûte des milliards, et une entreprise peut changer d'avis du jour au lendemain. Il faut en tenir compte avant de choisir un modèle.</div>
+          <p class="src">Sources : <a href="https://thenewstack.io/meta-abandons-llama-spark/" target="_blank" rel="noopener">The New Stack</a> · <a href="https://www.letemps.ch/cyber/meta-lance-un-nouveau-modele-d-ia-muse-spark" target="_blank" rel="noopener">Le Temps</a></p>
+        </div>
+      </article>
+
+      <article class="card art" id="2026">
+        <div class="pic">
+          <svg viewBox="0 0 400 260" role="img" aria-label="Taille comparée : Mistral Large 4 environ 1 000 milliards de paramètres, Qwen4-35B-A3B 35 milliards">
+            <circle class="g" cx="140" cy="118" r="88"/>
+            <circle class="a" cx="140" cy="118" r="18"/>
+            <text class="f" x="140" y="230" text-anchor="middle" font-size="13" font-weight="700">Mistral Large 4 · ~1 000 Md</text>
+            <circle class="g" cx="310" cy="176" r="15"/>
+            <circle class="a" cx="310" cy="176" r="5"/>
+            <text class="f" x="310" y="230" text-anchor="middle" font-size="13" font-weight="700">Qwen4 · 35 Md</text>
+            <text class="t" x="310" y="70" text-anchor="middle" font-size="12">orange : la partie</text>
+            <text class="t" x="310" y="86" text-anchor="middle" font-size="12">utilisée à chaque mot</text>
+          </svg>
+        </div>
+        <div class="txt">
+          <div class="meta"><span class="num">06</span><span class="lbl">Octobre à décembre 2026</span></div>
+          <h3>Mistral Large 4, Qwen4, et la Chine devant</h3>
+          <p>En octobre, Mistral présente Mistral Large 4, surnommé « Le Chonk », avec environ 1 000 milliards de paramètres, et publie ses poids fin octobre. Mistral le présente comme le meilleur modèle ouvert d'Europe et des États-Unis, mais sur un classement indépendant il n'arrive que huitième, derrière plusieurs modèles chinois.</p>
+          <p>Début décembre, Alibaba sort Qwen4-35B-A3B, bien plus petit, sous licence Apache 2.0. Il n'utilise qu'environ 3 milliards de paramètres à chaque mot, donc il tourne sur une machine assez classique. Fin novembre, les modèles ouverts représentaient 78 % des tokens utilisés sur OpenRouter, surtout des modèles chinois.</p>
+          <div class="avis"><b>Mon avis</b>Deux tendances : des modèles géants pour rivaliser avec ChatGPT, et des petits modèles qu'on installe chez soi. C'est la deuxième qui m'intéresse en SISR, parce qu'on peut l'héberger sur un serveur de l'entreprise.</div>
+          <p class="src">Sources : <a href="https://www.lemondeinformatique.fr/actualites/lire-mistral-ai-ouvre-les-poids-de-son-modele-large-4-100889.html" target="_blank" rel="noopener">Le Monde Informatique</a> · <a href="https://www.actuia.com/actualite/mistral-large-4-ce-que-vaut-le-meilleur-modele-ouvert-hors-chine/" target="_blank" rel="noopener">ActuIA</a> · <a href="https://next.ink/272175/qwen4-35b-a3b-35-milliards-de-parametres-et-une-architecture-hybride-a-poids-ouverts/" target="_blank" rel="noopener">Next</a></p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+<style>
+.cmp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.cmp .card h3{font-family:var(--display);font-weight:600;font-size:1.3rem;letter-spacing:-.02em}
+.cmp ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.cmp li{display:grid;grid-template-columns:110px minmax(0,1fr);gap:12px;padding-top:10px;border-top:1px solid var(--line);font-size:15.5px}
+.cmp li span{font-family:var(--mono);font-size:12px;color:var(--muted);padding-top:3px}
+.cmp .open{border-color:color-mix(in srgb,var(--accent) 45%,var(--line))}
+.cmp .open .lbl{color:var(--accent-ink)}
+.bilan{background:var(--deep);border-color:var(--deep)}
+.bilan p{font-size:1.1rem;color:#D6D6D2;max-width:70ch}
+@media(max-width:760px){.cmp{grid-template-columns:1fr}}
+</style>
+  <section class="s" id="comparaison">
+    <div class="sh"><span class="lbl">Comparaison</span><h2>Ouvert ou <em>fermé</em> ?</h2><p>Les modèles fermés (ChatGPT, Claude, Gemini) restent un peu devant sur les tâches les plus difficiles. Le 11 décembre 2026, OpenAI a sorti GPT-6.3 Astra en misant surtout sur un coût par tâche plus bas (<a href="https://next.ink/273890/openai-sort-gpt-6-3-astra-pour-essayer-de-relancer-sa-croissance/" target="_blank" rel="noopener">Next</a>). Mais l'écart se réduit.</p></div>
+    <div class="cmp">
+      <div class="card open">
+        <span class="lbl">Modèle ouvert</span><h3>Hébergé chez soi</h3>
+        <ul>
+          <li><span>Données</span>Restent sur le serveur de l'entreprise</li>
+          <li><span>Coût</span>Matériel à acheter, pas d'abonnement</li>
+          <li><span>Performance</span>Un peu derrière les meilleurs</li>
+          <li><span>Maintenance</span>À gérer soi-même (mises à jour, sécurité)</li>
+        </ul>
+      </div>
+      <div class="card">
+        <span class="lbl">Modèle fermé</span><h3>Service en ligne</h3>
+        <ul>
+          <li><span>Données</span>Envoyées au fournisseur</li>
+          <li><span>Coût</span>Abonnement ou paiement à l'usage</li>
+          <li><span>Performance</span>Les meilleurs résultats</li>
+          <li><span>Maintenance</span>Gérée par le fournisseur</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="s" id="bilan">
+    <div class="card bilan">
+      <span class="lbl">Bilan</span>
+      <h3 style="font-family:var(--display);font-weight:600;font-size:clamp(1.4rem,2.6vw,2rem);letter-spacing:-.025em;line-height:1.12">L'open source est devenu une vraie option pour les entreprises</h3>
+      <p>En trois ans, les modèles open source sont passés d'une fuite sur Internet à des modèles presque au niveau de ChatGPT. Les acteurs ont beaucoup changé : Meta, qui avait tout lancé, est passé au fermé, OpenAI est revenu à l'ouvert, et les laboratoires chinois mènent la course. Pour une entreprise, c'est maintenant un bon moyen de garder ses données chez soi, à condition d'avoir le matériel et les compétences pour l'héberger et le sécuriser.</p>
+    </div>
+  </section>
+
+<style>
+.srcs{columns:2;column-gap:40px;margin:0;padding:0;list-style:none;font-size:15px}
+.srcs li{break-inside:avoid;padding:9px 0;border-top:1px solid var(--line);display:grid;gap:2px}
+.srcs a{font-weight:700;text-decoration:none}
+.srcs a:hover{color:var(--accent-ink)}
+.srcs span{color:var(--muted);font-size:14px}
+footer{margin-top:100px;padding-block:30px calc(30px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;color:var(--muted);font-size:14px}
+footer a{color:var(--fg)}
+@media(max-width:700px){.srcs{columns:1}}
+</style>
+  <section class="s" id="sources">
+    <div class="sh"><span class="lbl">Sources</span><h2>D'où viennent <em>les infos</em></h2></div>
+    <ul class="srcs">
+      <li><a href="https://siecledigital.fr/2023/03/10/llama-le-modele-de-langage-de-meta-a-fuite/" target="_blank" rel="noopener">Siècle Digital</a><span>La fuite de LLaMA, mars 2023</span></li>
+      <li><a href="https://www.lemondeinformatique.fr/actualites/lire-pour-promouvoir-llama-2-meta-s-associe-avec-microsoft-91056.html" target="_blank" rel="noopener">Le Monde Informatique</a><span>Llama 2 et Microsoft</span></li>
+      <li><a href="https://www.lemondeinformatique.fr/actualites/lire-mistral-ai-devoile-son-premier-llm-a-7-milliards-de-parametres-91705.html" target="_blank" rel="noopener">Le Monde Informatique</a><span>Mistral 7B</span></li>
+      <li><a href="https://www.clubic.com/telecharger-fiche448513-mistral-ai.html" target="_blank" rel="noopener">Clubic</a><span>Mistral 7B et Mixtral</span></li>
+      <li><a href="https://www.lemondeinformatique.fr/actualites/lire-face-a-o1-d-openai-le-chinois-deepseek-degaine-le-llm-r1-95870.html" target="_blank" rel="noopener">Le Monde Informatique</a><span>DeepSeek R1</span></li>
+      <li><a href="https://next.ink/167409/deepseek-pourquoi-une-telle-deflagration-sur-le-marche-de-lia/" target="_blank" rel="noopener">Next</a><span>Le choc DeepSeek</span></li>
+      <li><a href="https://paperjam.lu/article/pourquoi-nvidia-sest-effondre-de-540-milliards-de-dollars-en-un-jour" target="_blank" rel="noopener">Paperjam</a><span>La chute de Nvidia</span></li>
+      <li><a href="https://openai.com/fr-FR/index/introducing-gpt-oss/" target="_blank" rel="noopener">OpenAI</a><span>Lancement de gpt-oss</span></li>
+      <li><a href="https://thenewstack.io/meta-abandons-llama-spark/" target="_blank" rel="noopener">The New Stack</a><span>Meta abandonne Llama</span></li>
+      <li><a href="https://www.letemps.ch/cyber/meta-lance-un-nouveau-modele-d-ia-muse-spark" target="_blank" rel="noopener">Le Temps</a><span>Muse Spark</span></li>
+      <li><a href="https://www.lemondeinformatique.fr/actualites/lire-mistral-ai-ouvre-les-poids-de-son-modele-large-4-100889.html" target="_blank" rel="noopener">Le Monde Informatique</a><span>Les poids de Mistral Large 4</span></li>
+      <li><a href="https://www.blogdumoderateur.com/mistral-large-4-mistral-ai-veut-reduire-ecart-modeles-open-weight-chinois/" target="_blank" rel="noopener">Blog du Modérateur</a><span>Mistral face aux modèles chinois</span></li>
+      <li><a href="https://www.actuia.com/actualite/mistral-large-4-ce-que-vaut-le-meilleur-modele-ouvert-hors-chine/" target="_blank" rel="noopener">ActuIA</a><span>Classement de Mistral Large 4</span></li>
+      <li><a href="https://next.ink/272175/qwen4-35b-a3b-35-milliards-de-parametres-et-une-architecture-hybride-a-poids-ouverts/" target="_blank" rel="noopener">Next</a><span>Qwen4-35B-A3B</span></li>
+      <li><a href="https://next.ink/273890/openai-sort-gpt-6-3-astra-pour-essayer-de-relancer-sa-croissance/" target="_blank" rel="noopener">Next</a><span>GPT-6.3 Astra et part des modèles ouverts</span></li>
+    </ul>
+  </section>
+
+  <footer><span>Mathéo Sannajust-Dias · Veille technologique</span><a href="index.html">← Retour au portfolio</a></footer>
+</div>
+</body>
+</html>
